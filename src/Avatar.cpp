@@ -37,7 +37,7 @@ static void CreateAvatar(UnityEngine::Transform* parent) {
         copy->get_gameObject()->SetActive(true);
         // Layer 3 is "third person only", so it stays out of your headset view.
         for (auto part : copy->GetComponentsInChildren<UnityEngine::Transform*>(true)) part->get_gameObject()->set_layer(3);
-        avatar = copy.ptr();
+        avatar = copy;
         INFO("Created the multiplayer avatar");
         return;
     }
