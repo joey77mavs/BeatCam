@@ -1,4 +1,7 @@
-name: Build BeatCam
+      - name: Add the avatar to startup
+        run: |
+          sed -i -e 's/^MOD_EXPORT_FUNC void late_load() noexcept {/void InstallBsAvatar();\n&/' -e 's/INSTALL_HOOK(hookLogger, AudioTimeSyncController_StartSong);/&\n    InstallBsAvatar();/' src/main.cpp
+          grep -q '    InstallBsAvatar();' src/main.cppname: Build BeatCam
 
 on:
   workflow_dispatch:
