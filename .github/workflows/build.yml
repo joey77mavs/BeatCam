@@ -22,6 +22,11 @@ jobs:
           sed -i -e 's/^MOD_EXPORT_FUNC void late_load() noexcept {/void InstallBsAvatar();\n&/' -e 's/INSTALL_HOOK(hookLogger, AudioTimeSyncController_StartSong);/&\n    InstallBsAvatar();/' src/main.cpp
           grep -q '    InstallBsAvatar();' src/main.cpp
 
+      - name: Try to show Vivify objects
+        run: |
+          sed -i 's/m &= ~(Bit(Layer::HmdOnly) | Bit(Layer::HmdOnlyAndReflected));/m |= gameMask \& (Bit(Layer::HmdOnly) | Bit(Layer::HmdOnlyAndReflected));/' include/CullingMask.hpp
+          grep -q 'm |= gameMask & (Bit(Layer::HmdOnly)' include/CullingMask.hpp
+
       - name: Build the qmod
         run: |
           qpm s qmod > build.log 2>&1 || { cat build.log; grep 'error' build.log | head -n 10 | sed 's/^/::error::/'; exit 1; }
